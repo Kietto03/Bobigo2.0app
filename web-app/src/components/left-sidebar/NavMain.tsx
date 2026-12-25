@@ -1,4 +1,4 @@
-import { HardDrive, LucideIcon, ServerCog } from 'lucide-react'
+import { HardDrive, LucideIcon, ServerCog, UsersRound } from 'lucide-react'
 import { route } from '@/constants/routes'
 
 import {
@@ -126,6 +126,12 @@ const getNavMainItems = (
         <Kbd className="bg-transparent size-3 uppercase">{PlatformShortcuts[ShortcutAction.SEARCH].key} </Kbd>
       </KbdGroup>
     ),
+  },
+  {
+    title: 'bobigo:team.nav',
+    url: route.team,
+    icon: UsersRound,
+    testId: 'nav-team',
   },
   {
     title: 'common:hub',

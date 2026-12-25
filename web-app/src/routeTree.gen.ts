@@ -15,9 +15,12 @@ import { Route as LogsRouteImport } from './routes/logs'
 import { Route as LocalRuntimesRouteImport } from './routes/local-runtimes'
 import { Route as ArtifactsRouteImport } from './routes/artifacts'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TeamIndexRouteImport } from './routes/team/index'
 import { Route as HubIndexRouteImport } from './routes/hub/index'
 import { Route as CoworkIndexRouteImport } from './routes/cowork/index'
 import { Route as ThreadsThreadIdRouteImport } from './routes/threads/$threadId'
+import { Route as TeamColleagueIdRouteImport } from './routes/team/$colleagueId'
+import { Route as SquadSquadIdRouteImport } from './routes/squad/$squadId'
 import { Route as SettingsWebSearchRouteImport } from './routes/settings/web-search'
 import { Route as SettingsShortcutsRouteImport } from './routes/settings/shortcuts'
 import { Route as SettingsPrivacyRouteImport } from './routes/settings/privacy'
@@ -70,6 +73,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamIndexRoute = TeamIndexRouteImport.update({
+  id: '/team/',
+  path: '/team/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HubIndexRoute = HubIndexRouteImport.update({
   id: '/hub/',
   path: '/hub/',
@@ -83,6 +91,16 @@ const CoworkIndexRoute = CoworkIndexRouteImport.update({
 const ThreadsThreadIdRoute = ThreadsThreadIdRouteImport.update({
   id: '/threads/$threadId',
   path: '/threads/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamColleagueIdRoute = TeamColleagueIdRouteImport.update({
+  id: '/team/$colleagueId',
+  path: '/team/$colleagueId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SquadSquadIdRoute = SquadSquadIdRouteImport.update({
+  id: '/squad/$squadId',
+  path: '/squad/$squadId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsWebSearchRoute = SettingsWebSearchRouteImport.update({
@@ -217,9 +235,12 @@ export interface FileRoutesByFullPath {
   '/settings/privacy': typeof SettingsPrivacyRoute
   '/settings/shortcuts': typeof SettingsShortcutsRoute
   '/settings/web-search': typeof SettingsWebSearchRoute
+  '/squad/$squadId': typeof SquadSquadIdRoute
+  '/team/$colleagueId': typeof TeamColleagueIdRoute
   '/threads/$threadId': typeof ThreadsThreadIdRoute
   '/cowork/': typeof CoworkIndexRoute
   '/hub/': typeof HubIndexRoute
+  '/team/': typeof TeamIndexRoute
   '/settings/extensions/$extensionId': typeof SettingsExtensionsExtensionIdRoute
   '/settings/providers/$providerName': typeof SettingsProvidersProviderNameRoute
   '/settings/extensions/': typeof SettingsExtensionsIndexRoute
@@ -249,9 +270,12 @@ export interface FileRoutesByTo {
   '/settings/privacy': typeof SettingsPrivacyRoute
   '/settings/shortcuts': typeof SettingsShortcutsRoute
   '/settings/web-search': typeof SettingsWebSearchRoute
+  '/squad/$squadId': typeof SquadSquadIdRoute
+  '/team/$colleagueId': typeof TeamColleagueIdRoute
   '/threads/$threadId': typeof ThreadsThreadIdRoute
   '/cowork': typeof CoworkIndexRoute
   '/hub': typeof HubIndexRoute
+  '/team': typeof TeamIndexRoute
   '/settings/extensions/$extensionId': typeof SettingsExtensionsExtensionIdRoute
   '/settings/providers/$providerName': typeof SettingsProvidersProviderNameRoute
   '/settings/extensions': typeof SettingsExtensionsIndexRoute
@@ -282,9 +306,12 @@ export interface FileRoutesById {
   '/settings/privacy': typeof SettingsPrivacyRoute
   '/settings/shortcuts': typeof SettingsShortcutsRoute
   '/settings/web-search': typeof SettingsWebSearchRoute
+  '/squad/$squadId': typeof SquadSquadIdRoute
+  '/team/$colleagueId': typeof TeamColleagueIdRoute
   '/threads/$threadId': typeof ThreadsThreadIdRoute
   '/cowork/': typeof CoworkIndexRoute
   '/hub/': typeof HubIndexRoute
+  '/team/': typeof TeamIndexRoute
   '/settings/extensions/$extensionId': typeof SettingsExtensionsExtensionIdRoute
   '/settings/providers/$providerName': typeof SettingsProvidersProviderNameRoute
   '/settings/extensions/': typeof SettingsExtensionsIndexRoute
@@ -316,9 +343,12 @@ export interface FileRouteTypes {
     | '/settings/privacy'
     | '/settings/shortcuts'
     | '/settings/web-search'
+    | '/squad/$squadId'
+    | '/team/$colleagueId'
     | '/threads/$threadId'
     | '/cowork/'
     | '/hub/'
+    | '/team/'
     | '/settings/extensions/$extensionId'
     | '/settings/providers/$providerName'
     | '/settings/extensions/'
@@ -348,9 +378,12 @@ export interface FileRouteTypes {
     | '/settings/privacy'
     | '/settings/shortcuts'
     | '/settings/web-search'
+    | '/squad/$squadId'
+    | '/team/$colleagueId'
     | '/threads/$threadId'
     | '/cowork'
     | '/hub'
+    | '/team'
     | '/settings/extensions/$extensionId'
     | '/settings/providers/$providerName'
     | '/settings/extensions'
@@ -380,9 +413,12 @@ export interface FileRouteTypes {
     | '/settings/privacy'
     | '/settings/shortcuts'
     | '/settings/web-search'
+    | '/squad/$squadId'
+    | '/team/$colleagueId'
     | '/threads/$threadId'
     | '/cowork/'
     | '/hub/'
+    | '/team/'
     | '/settings/extensions/$extensionId'
     | '/settings/providers/$providerName'
     | '/settings/extensions/'
@@ -413,9 +449,12 @@ export interface RootRouteChildren {
   SettingsPrivacyRoute: typeof SettingsPrivacyRoute
   SettingsShortcutsRoute: typeof SettingsShortcutsRoute
   SettingsWebSearchRoute: typeof SettingsWebSearchRoute
+  SquadSquadIdRoute: typeof SquadSquadIdRoute
+  TeamColleagueIdRoute: typeof TeamColleagueIdRoute
   ThreadsThreadIdRoute: typeof ThreadsThreadIdRoute
   CoworkIndexRoute: typeof CoworkIndexRoute
   HubIndexRoute: typeof HubIndexRoute
+  TeamIndexRoute: typeof TeamIndexRoute
   SettingsExtensionsExtensionIdRoute: typeof SettingsExtensionsExtensionIdRoute
   SettingsProvidersProviderNameRoute: typeof SettingsProvidersProviderNameRoute
   SettingsExtensionsIndexRoute: typeof SettingsExtensionsIndexRoute
@@ -466,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team/': {
+      id: '/team/'
+      path: '/team'
+      fullPath: '/team/'
+      preLoaderRoute: typeof TeamIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hub/': {
       id: '/hub/'
       path: '/hub'
@@ -485,6 +531,20 @@ declare module '@tanstack/react-router' {
       path: '/threads/$threadId'
       fullPath: '/threads/$threadId'
       preLoaderRoute: typeof ThreadsThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/$colleagueId': {
+      id: '/team/$colleagueId'
+      path: '/team/$colleagueId'
+      fullPath: '/team/$colleagueId'
+      preLoaderRoute: typeof TeamColleagueIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/squad/$squadId': {
+      id: '/squad/$squadId'
+      path: '/squad/$squadId'
+      fullPath: '/squad/$squadId'
+      preLoaderRoute: typeof SquadSquadIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/web-search': {
@@ -661,9 +721,12 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsPrivacyRoute: SettingsPrivacyRoute,
   SettingsShortcutsRoute: SettingsShortcutsRoute,
   SettingsWebSearchRoute: SettingsWebSearchRoute,
+  SquadSquadIdRoute: SquadSquadIdRoute,
+  TeamColleagueIdRoute: TeamColleagueIdRoute,
   ThreadsThreadIdRoute: ThreadsThreadIdRoute,
   CoworkIndexRoute: CoworkIndexRoute,
   HubIndexRoute: HubIndexRoute,
+  TeamIndexRoute: TeamIndexRoute,
   SettingsExtensionsExtensionIdRoute: SettingsExtensionsExtensionIdRoute,
   SettingsProvidersProviderNameRoute: SettingsProvidersProviderNameRoute,
   SettingsExtensionsIndexRoute: SettingsExtensionsIndexRoute,

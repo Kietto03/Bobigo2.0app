@@ -41,6 +41,9 @@ button.bobigo-mascot {
 .bobigo-mascot[data-state='thinking'] .bobigo-mascot-body {
   animation: bobigo-think 1.25s ease-in-out infinite;
 }
+.bobigo-mascot[data-state='talking'] .bobigo-mascot-body {
+  animation: bobigo-talk 0.62s ease-in-out infinite;
+}
 .bobigo-mascot[data-state='asleep'] .bobigo-mascot-body {
   animation: bobigo-doze 4.6s ease-in-out infinite;
 }
@@ -75,6 +78,9 @@ button.bobigo-mascot {
 @keyframes bobigo-think {
   0%, 100% { transform: rotate(-2.2deg); }
   50% { transform: translateY(-5%) rotate(2.2deg); }
+}
+@keyframes bobigo-talk {
+  50% { transform: translateY(-2.5%) scale(1.015, 0.985); }
 }
 @keyframes bobigo-doze {
   0%, 100% { transform: translateY(1.5%) rotate(-1deg); }

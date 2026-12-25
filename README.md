@@ -12,6 +12,8 @@ Bobigo Studio được xây dựng trên [Jane](https://github.com/4l0ne4ever/ja
 
 ## Tính năng
 
+- **Đồng nghiệp AI:** 12 trợ lý theo phòng ban, mỗi người có nhân vật, giọng nói chuyện và câu hỏi gợi ý riêng.
+- **Đội nhóm:** giao một việc cho cả đội; trưởng nhóm phân công, từng người làm phần mình rồi trưởng nhóm tổng hợp, tất cả chạy trên máy.
 - **Chạy model trên máy** bằng llama.cpp và MLX (Apple Silicon), hoặc qua Ollama, LM Studio, Splash.
 - **Ước tính trước khi tải:** tốc độ, RAM/VRAM và dung lượng đĩa theo đúng phần cứng của bạn.
 - **Kết nối server có sẵn:** mọi API kiểu OpenAI, các nhà cung cấp cloud và MCP server.

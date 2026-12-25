@@ -16,6 +16,7 @@ The original license text is kept in [LICENSE](LICENSE).
 
 ## Other work included
 
-- Mascot animation model and sprite layout follow **page-mascot**,
+- Mascot animation model and sprite layout, and the colleagues' character art
+  (`web-app/public/images/mascots/people`), come from **page-mascot**,
   https://github.com/nilbuild/page-mascot, MIT License (c) Kamran Ahmed. See
   [web-app/public/images/mascots/LICENSE.md](web-app/public/images/mascots/LICENSE.md).

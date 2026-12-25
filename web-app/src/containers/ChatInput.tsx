@@ -798,7 +798,9 @@ const ChatInput = memo(function ChatInput({
           ? assistants.find((a) => a.id === selectedAssistantId)
           : undefined
 
-        setCurrentAssistant(assistant)
+        // Writing to a colleague from their own page does not make them the
+        // assistant of the next ordinary chat.
+        if (projectId || !projectAssistantId) setCurrentAssistant(assistant)
 
         const newThread = await createThread(
           {

@@ -9,6 +9,7 @@ import {
   useSearch,
 } from '@tanstack/react-router'
 
+import { ColleagueStage } from '@/components/team/ColleagueStage'
 import HeaderPage from '@/containers/HeaderPage'
 import { ConversationHeaderTitle } from '@/containers/ConversationHeaderTitle'
 import { ConversationColumn } from '@/components/ai-elements/conversation-column'
@@ -2574,6 +2575,11 @@ function ThreadDetail() {
     [searchThreadModel, thread]
   )
 
+  const lastChatMessage = chatMessages[chatMessages.length - 1]
+  const colleagueIsWriting =
+    lastChatMessage?.role === 'assistant' &&
+    lastChatMessage.parts.some((p) => p.type === 'text' && p.text.trim() !== '')
+
   // Per-message version counts for the `< n/m >` navigation control.
   const versionInfoById = useMemo(() => {
     const map: Record<string, { index: number; count: number }> = {}
@@ -2595,6 +2601,11 @@ function ThreadDetail() {
           />
         </div>
       </HeaderPage>
+      <ColleagueStage
+        assistant={threadAssistant}
+        status={status}
+        hasText={colleagueIsWriting}
+      />
       <div className="flex flex-1 flex-col h-full overflow-hidden">
         {/* Messages Area */}
         <div

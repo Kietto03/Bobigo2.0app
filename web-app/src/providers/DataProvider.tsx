@@ -18,6 +18,7 @@ import { isDev } from '@/lib/utils'
 import { sweepThreadWorkspaces } from '@/lib/agentTools'
 import { invoke } from '@tauri-apps/api/core'
 import { providerHasRemoteApiKeys, providerRemoteApiKeyChain } from '@/lib/provider-api-keys'
+import { useTeamSync } from '@/hooks/useTeamSync'
 import { useExtensionProviders } from '@/hooks/useExtensionProviders'
 
 type ProviderCustomHeader = {
@@ -197,6 +198,7 @@ export function DataProvider() {
   const navigate = useNavigate()
   const serviceHub = useServiceHub()
   useExtensionProviders()
+  useTeamSync()
 
   // Local API Server hooks
   const {

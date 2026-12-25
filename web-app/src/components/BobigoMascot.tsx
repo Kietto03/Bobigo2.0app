@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
+import type { MascotPerson } from '@/lib/team'
 import { cn } from '@/lib/utils'
 import {
   DIRECTIONS,
@@ -14,8 +15,7 @@ import {
   type Reaction,
 } from '@/lib/mascot'
 
-const DIRECTION_SHEET = 'url(/images/mascots/bobigo-directions.webp)'
-const REACTION_SHEET = 'url(/images/mascots/bobigo-reactions.webp)'
+const SHEETS = '/images/mascots/'
 const GLANCES: Direction[] = ['left', 'right', 'left', 'right', 'up-left', 'up-right', 'down', 'up']
 const SLEEP_AFTER_MS = 90_000
 const POKE_LINES = 5
@@ -25,25 +25,32 @@ const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list
 const prefersReducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
 
-type State = 'idle' | 'thinking' | 'asleep' | 'dizzy'
+type Mood = 'idle' | 'thinking' | 'talking'
+type State = Mood | 'asleep' | 'dizzy'
 
 interface BobigoMascotProps {
   /** Side of the square, in px. */
   size?: number
-  /** `thinking` while the model works; otherwise the robot idles on its own. */
-  mood?: 'idle' | 'thinking'
+  /** One of the colleagues; the Bobigo robot when omitted. */
+  person?: MascotPerson
+  /** `thinking` / `talking` while the model works; otherwise it idles on its own. */
+  mood?: Mood
+  /** Keeps looking this way, e.g. at whoever is speaking. */
+  gaze?: Direction
   /** Reacts to a click and to the pointer circling it. */
   interactive?: boolean
   className?: string
 }
 
 /**
- * The Bobigo robot. It breathes, blinks and glances around, dozes off when
+ * The Bobigo robot, or a colleague. It breathes, blinks and glances around, dozes off when
  * nobody is there, looks up while the model works, and answers a poke.
  */
 export function BobigoMascot({
   size = 48,
+  person,
   mood = 'idle',
+  gaze,
   interactive = false,
   className,
 }: BobigoMascotProps) {
@@ -92,6 +99,11 @@ export function BobigoMascot({
         return next(random(900, 1400))
       }
       const still = prefersReducedMotion()
+      if (gaze || mood === 'talking') {
+        setDirection(gaze ?? 'center')
+        flash('blink', 130)
+        return next(random(2200, 4600))
+      }
       if (!still && Date.now() - lastActivity.current > SLEEP_AFTER_MS) {
         setDirection('center')
         setReaction('sleepy')
@@ -115,14 +127,14 @@ export function BobigoMascot({
     }
     setState(mood)
     setReaction(null)
-    setDirection('center')
+    setDirection(gaze ?? 'center')
     next(mood === 'thinking' ? 0 : random(600, 2200))
     return clearTimers
-  }, [mood, later, flash, clearTimers])
+  }, [mood, gaze, later, flash, clearTimers])
 
   // Activity keeps it awake; circling the pointer makes it look, then dizzy.
   useEffect(() => {
-    if (!interactive || mood === 'thinking') return
+    if (!interactive || mood !== 'idle') return
     const orbit: OrbitState = { sum: 0, last: null, lastAt: 0 }
     let watching = false
     let dizzy = false
@@ -221,6 +233,7 @@ export function BobigoMascot({
     }
   }
 
+  const sheet = SHEETS + (person ? `people/${person}` : 'bobigo')
   const frames = (
     <>
       <span className="bobigo-mascot-shadow" />
@@ -228,14 +241,14 @@ export function BobigoMascot({
         <span
           className={cn('bobigo-mascot-frame', !reaction && 'is-shown')}
           style={{
-            backgroundImage: DIRECTION_SHEET,
+            backgroundImage: `url(${sheet}-directions.webp)`,
             backgroundPosition: cellPosition(DIRECTIONS.indexOf(direction)),
           }}
         />
         <span
           className={cn('bobigo-mascot-frame', reaction && 'is-shown')}
           style={{
-            backgroundImage: REACTION_SHEET,
+            backgroundImage: `url(${sheet}-reactions.webp)`,
             backgroundPosition: cellPosition(REACTIONS.indexOf(reaction ?? 'blink')),
           }}
         />
