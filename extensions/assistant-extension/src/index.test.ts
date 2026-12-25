@@ -131,8 +131,8 @@ describe('activate', () => {
   it('seeds the default assistant without sampling parameters', async () => {
     await activated()
     const seeded = readAssistant('jan')
-    expect(seeded.name).toBe('Jane')
-    expect(seeded.avatar).toBe('\u{1F44B}')
+    expect(seeded.name).toBe('Bobigo')
+    expect(seeded.avatar).toBe('/images/bobigo-avatar.png')
     expect(seeded.parameters).toEqual({})
   })
 
@@ -150,7 +150,7 @@ describe('getAssistants', () => {
     const result = await service.getAssistants()
     expect(result).toHaveLength(1)
     expect(result[0].id).toBe('jan')
-    expect(result[0].name).toBe('Jane')
+    expect(result[0].name).toBe('Bobigo')
   })
 
   it('reads and parses stored assistants', async () => {

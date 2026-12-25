@@ -86,7 +86,7 @@ if [ ! -e "$LINK" ] && [ ! -L "$LINK" ]; then
 elif [ -L "$LINK" ] && [ "$(/usr/bin/readlink "$LINK")" = "$SPLASH_DIR/splash" ]; then
   :
 else
-  echo "Left your existing $LINK in place; Jane uses $SPLASH_DIR/splash."
+  echo "Left your existing $LINK in place; Bobigo Studio uses $SPLASH_DIR/splash."
 fi
 echo "Installed Splash $SPLASH_VERSION in $SPLASH_DIR"
 "#;
@@ -308,7 +308,7 @@ pub async fn detect_local_tools() -> Result<Vec<LocalToolStatus>, String> {
 fn install_command(tool: LocalTool, home: &Path) -> Result<Command, String> {
     match tool {
         LocalTool::Hf => {
-            let uv = bundled_uv().ok_or("Jane's bundled uv was not found")?;
+            let uv = bundled_uv().ok_or("Bobigo Studio's bundled uv was not found")?;
             let mut cmd = Command::new(uv);
             strip_appimage_env(&mut cmd);
             cmd.env("UV_TOOL_BIN_DIR", home.join(".local").join("bin"))
@@ -777,7 +777,7 @@ pub async fn serve_splash_model<R: Runtime>(
         .iter()
         .find(|p| !super::engines::source_allowed(&jane_data, p))
     {
-        return Err(format!("{} is not a model Jane knows", bad.display()));
+        return Err(format!("{} is not a model Bobigo Studio knows", bad.display()));
     }
     if mmproj_path.is_some() && model_dir.is_none() {
         return Err("A vision projector needs a local model".into());

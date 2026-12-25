@@ -22,6 +22,7 @@ import {
   IconLoader2,
   IconSquareCheck,
 } from '@tabler/icons-react'
+import { BobigoMascot } from '@/components/BobigoMascot'
 import { cn } from '@/lib/utils'
 import { useGeneralSetting } from '@/hooks/useGeneralSetting'
 import { useAnalytic } from '@/hooks/useAnalytic'
@@ -78,7 +79,7 @@ function ModelCard({
       className="bg-secondary/50 p-3 rounded-lg border flex items-center gap-3"
     >
       <div className="shrink-0 size-12 bg-background rounded-xl flex items-center justify-center">
-        <img src="/images/jane-logo.png" alt="Jane Logo" className="size-6" />
+        <img src="/images/bobigo-logo.png" alt="Bobigo" className="size-6" />
       </div>
 
       <div className="min-w-0 flex-1">
@@ -745,6 +746,9 @@ function SetupScreen() {
                 </div>
 
                 <div className="mt-6">
+                  {currentPage.id === 'welcome' && (
+                    <BobigoMascot size={96} interactive className="mb-4 -ml-2" />
+                  )}
                   {isSetupPage && (
                     <span
                       className={cn(

@@ -137,7 +137,7 @@ fn tracked_url_for(_channel: Option<&str>) -> Option<&'static str> {
 }
 
 async fn fetch_manifest(_channel: &str, _timeout: Duration) -> Result<UpdateManifest, String> {
-    Err("CLI auto-update is disabled in Jane".to_string())
+    Err("CLI auto-update is disabled in Bobigo Studio".to_string())
 }
 
 /// One manifest GET. `signed` attaches the HMAC headers the analytics service

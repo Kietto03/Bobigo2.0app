@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE } from '@/constants/brand'
 import { localStorageKey } from '@/constants/localStorage'
 
 // Types for our i18n implementation
@@ -84,9 +85,9 @@ const getStoredLanguage = (): string => {
   try {
     const stored = localStorage.getItem(localStorageKey.settingGeneral)
     const parsed = stored ? JSON.parse(stored) : {}
-    return parsed?.state?.currentLanguage || 'en'
+    return parsed?.state?.currentLanguage || DEFAULT_LANGUAGE
   } catch {
-    return 'en'
+    return DEFAULT_LANGUAGE
   }
 }
 

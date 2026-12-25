@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a Jan .dmg for Apple Silicon on a machine with only the Command Line
+# Build a Bobigo Studio .dmg for Apple Silicon on a machine with only the Command Line
 # Tools (no full Xcode, no Developer ID).
 #
 #   - engines: llama.cpp with Metal, built here; MLX built with xcodebuild when
@@ -9,7 +9,7 @@
 #   - signing: ad-hoc ("-"), so the app opens on other Macs after
 #     "Open Anyway" in System Settings -> Privacy & Security
 #
-# Output: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Jane_*.dmg
+# Output: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Bobigo Studio_*.dmg
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

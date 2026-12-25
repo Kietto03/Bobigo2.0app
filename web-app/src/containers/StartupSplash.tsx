@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Loader, Minus } from 'lucide-react'
 import { cn, formatBytes } from '@/lib/utils'
+import { BobigoMascot } from '@/components/BobigoMascot'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { useHardware } from '@/hooks/useHardware'
 import { hardwareFingerprint, useDeviceProfile } from '@/hooks/useDeviceProfile'
@@ -225,6 +226,7 @@ export function StartupSplash() {
       )}
     >
       <div className="w-full max-w-sm px-6">
+        <BobigoMascot size={88} mood="thinking" className="mb-3 -ml-2" />
         <h1 className="text-foreground font-studio text-lg font-medium mb-5">
           {t('jane:splash.title')}
         </h1>

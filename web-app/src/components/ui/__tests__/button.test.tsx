@@ -28,9 +28,9 @@ describe('Button', () => {
 
     const button = screen.getByRole('button')
     expect(button).toHaveClass(
-      'bg-destructive',
-      'text-white',
-      'hover:bg-destructive/90'
+      'bg-destructive/10',
+      'text-destructive',
+      'hover:bg-destructive/20'
     )
   })
 
@@ -152,7 +152,7 @@ describe('Button', () => {
     )
 
     const button = screen.getByRole('button')
-    expect(button).toHaveClass('bg-destructive', 'text-white') // destructive variant
+    expect(button).toHaveClass('bg-destructive/10', 'text-destructive') // destructive variant
     expect(button).toHaveClass('h-10', 'px-6') // large size
   })
 

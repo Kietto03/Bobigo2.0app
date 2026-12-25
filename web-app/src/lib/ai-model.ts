@@ -2,6 +2,7 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import type { LanguageModel } from 'ai'
 import { getProviderApiType } from '@/lib/providerCaps'
+import { BRAND } from '@/constants/brand'
 
 /**
  * Llama.cpp timings structure from the response
@@ -132,8 +133,8 @@ export function createLanguageModel(
       // OpenRouter identification headers
       ...(provider.provider === 'openrouter'
         ? {
-            'HTTP-Referer': 'https://github.com/4l0ne4ever/jane',
-            'X-Title': 'Jane',
+            'HTTP-Referer': BRAND.repoUrl,
+            'X-Title': BRAND.appName,
           }
         : {}),
     },

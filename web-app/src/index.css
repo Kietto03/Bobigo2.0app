@@ -15,7 +15,7 @@
   --normal-text: var(--popover-foreground);
   --normal-border: color-mix(in oklch, var(--border) 55%, var(--primary));
 }
-@import '@/styles/font.css';
+@import '@/styles/mascot.css';
 @import '@/styles/markdown.css';
 @source '../node_modules/streamdown/dist/**/*.js';
 
@@ -62,8 +62,9 @@
   --color-main-view: var(--background);
   --color-main-view-fg: var(--foreground);
   --animate-hue-rotate: hue-rotate 4s infinite;
-  --font-studio: "StudioFeixenSans";
-  --font-sans: "Inter", sans-serif;
+  /* The system face, as in Bobigo: optical sizes and full Vietnamese. */
+  --font-studio: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 
   /* Font scale based on --font-size-base */
   --text-xs: calc(var(--font-size-base) * 0.75); /* ~12px */
@@ -111,74 +112,100 @@
   --layer-modal: 80;
   --layer-modal-floating: 90;
   --layer-toast: 100;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.7003 0.1611 35.09);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #194D24;
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+
+  /* Bobigo "Modern": near-white / graphite neutrals, 1px hairlines, no
+     gradients or glow. Colour is an accent (--primary): the user's own
+     messages, the main action, the active item, focus rings.
+     Palettes below only override what differs. */
+  --background: #fafaf9;
+  --foreground: #141418;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #e11d48;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1ee;
+  --secondary-foreground: var(--foreground);
+  --muted: #f1f1ee;
+  --muted-foreground: #5f5f68;
+  --accent: #f1f1ee;
+  --accent-foreground: var(--foreground);
+  --destructive: #b42318;
+  --border: rgb(18 18 24 / 9%);
+  --input: rgb(18 18 24 / 15%);
+  --ring: var(--primary);
+  --chart-1: #e11d48;
+  --chart-2: #2f6bff;
+  --chart-3: #159c69;
+  --chart-4: #d97706;
+  --chart-5: #8b45d8;
+  --sidebar: #f4f4f2;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #eaeae6;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.7003 0.1611 35.09);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #194D24;
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  color-scheme: dark; 
+  --background: #0b0b0c;
+  --foreground: #ececee;
+  --card: #141416;
+  --popover: #141416;
+  --primary: #e51f39;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1c1f;
+  --muted: #1c1c1f;
+  --muted-foreground: #a4a4ac;
+  --accent: #1c1c1f;
+  --destructive: #ff8a7a;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 14%);
+  --chart-1: #ef233c;
+  --chart-2: #6d7bff;
+  --chart-3: #22c98a;
+  --chart-4: #f5b700;
+  --chart-5: #b06bff;
+  --sidebar: #0e0e10;
+  --sidebar-accent: #1c1c1f;
+  color-scheme: dark;
+}
+
+/* The other Bobigo themes. Each ships in the web app for one mode (Indigo,
+   Evergreen, Amethyst: dark; Porcelain: light); the opposite mode keeps the
+   hue on the shared neutrals. */
+[data-palette='indigo'] { --primary: #4f5bd5; }
+[data-palette='indigo'].dark {
+  --primary: #6d7bff; --primary-foreground: #0b0b14;
+  --background: #0a0b10; --sidebar: #0d0e14; --card: #13141c; --popover: #13141c;
+  --secondary: #1a1c26; --muted: #1a1c26; --accent: #1a1c26; --sidebar-accent: #1a1c26;
+}
+[data-palette='evergreen'] { --primary: #0f7a51; }
+[data-palette='evergreen'].dark {
+  --primary: #22c98a; --primary-foreground: #04140d;
+  --background: #0a0c0b; --sidebar: #0c0f0d; --card: #121614; --popover: #121614;
+  --secondary: #191e1b; --muted: #191e1b; --accent: #191e1b; --sidebar-accent: #191e1b;
+}
+[data-palette='amethyst'] { --primary: #8b45d8; }
+[data-palette='amethyst'].dark {
+  --primary: #b06bff; --primary-foreground: #0b0b14;
+  --background: #0c0b0f; --sidebar: #0f0d13; --card: #15131a; --popover: #15131a;
+  --secondary: #1c1923; --muted: #1c1923; --accent: #1c1923; --sidebar-accent: #1c1923;
+}
+[data-palette='porcelain'] {
+  --primary: #2f6bff;
+  --background: #f9fafb; --foreground: #12151c; --sidebar: #f3f4f6;
+  --secondary: #eef0f3; --muted: #eef0f3; --accent: #eef0f3; --sidebar-accent: #e7eaee;
+}
+[data-palette='porcelain'].dark {
+  --primary: #4d80ff; --primary-foreground: #0b0b14;
+  --background: #0b0b0c; --foreground: #ececee; --sidebar: #0e0e10;
+  --secondary: #1c1c1f; --muted: #1c1c1f; --accent: #1c1c1f; --sidebar-accent: #1c1c1f;
 }
 
 @layer base {
@@ -282,4 +309,23 @@
   [data-streamdown="code-block-header"] {
     padding: 6px 16px !important;
   }
+}
+
+/* The active item is marked by a dot in the theme colour, not a filled row. */
+[data-slot='sidebar-menu-button'][data-active='true'] {
+  position: relative;
+}
+[data-slot='sidebar-menu-button'][data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.font-studio {
+  letter-spacing: -0.015em;
 }

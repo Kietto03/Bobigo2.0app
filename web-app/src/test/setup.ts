@@ -6,6 +6,12 @@ import { DefaultExtensionsService } from '@/services/extensions/default'
 // extends Vitest's expect method with methods from react-testing-library
 expect.extend(matchers)
 
+// The app starts in Vietnamese; tests read the English source strings.
+vi.mock('@/constants/brand', async (original) => ({
+  ...(await original<typeof import('@/constants/brand')>()),
+  DEFAULT_LANGUAGE: 'en',
+}))
+
 // Create a mock ServiceHub
 const mockServiceHub = {
   theme: () => ({

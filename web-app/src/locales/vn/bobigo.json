@@ -1,0 +1,25 @@
+{
+  "hello": "Xin chào, tôi là",
+  "palette": "Bảng màu",
+  "paletteDesc": "Các bộ màu của Bobigo. Mỗi bộ đi theo chế độ sáng hoặc tối ở trên.",
+  "mascot": {
+    "morning": "Chào buổi sáng! Hôm nay làm gì trước đây? ☀️",
+    "lunch": "Sắp trưa rồi, nhớ nghỉ ăn nha 🍜",
+    "afternoon": "Buổi chiều năng suất nào 💪",
+    "evening": "Tối rồi, tổng kết ngày hôm nay không? 📝",
+    "late": "Khuya rồi đó, đừng thức muộn quá nha 🌙",
+    "poke1": "Hì, nhột quá!",
+    "poke2": "Ơi, mình đây!",
+    "poke3": "Chọc nữa là mình chóng mặt đó 😵",
+    "poke4": "Cần tóm tắt tài liệu? Kéo file vào khung chat là được nè 📄",
+    "poke5": "Bobigo có mặt! 🙋"
+  },
+  "advanced": "Nâng cao",
+  "verify": "Kiểm tra",
+  "fontSize": {
+    "14px": "Nhỏ",
+    "16px": "Vừa",
+    "18px": "Lớn",
+    "20px": "Rất lớn"
+  }
+}

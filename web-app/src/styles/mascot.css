@@ -1,0 +1,101 @@
+/* Bobigo mascot: see components/BobigoMascot.tsx.
+   Frames swap instantly (a cross-fade shows two heads); the body moves. */
+.bobigo-mascot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  padding: 0;
+  user-select: none;
+  transform-origin: 50% 88%;
+  -webkit-tap-highlight-color: transparent;
+}
+button.bobigo-mascot {
+  cursor: pointer;
+  border-radius: 24%;
+}
+.bobigo-mascot-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 86%;
+  animation: bobigo-breathe 3.8s ease-in-out infinite;
+}
+.bobigo-mascot-frame {
+  position: absolute;
+  inset: 0;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+.bobigo-mascot-frame.is-shown {
+  opacity: 1;
+}
+.bobigo-mascot-shadow {
+  position: absolute;
+  inset: auto 24% 9%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--foreground) 22%, transparent), transparent);
+}
+.bobigo-mascot[data-state='thinking'] .bobigo-mascot-body {
+  animation: bobigo-think 1.25s ease-in-out infinite;
+}
+.bobigo-mascot[data-state='asleep'] .bobigo-mascot-body {
+  animation: bobigo-doze 4.6s ease-in-out infinite;
+}
+.bobigo-mascot[data-state='dizzy'] .bobigo-mascot-body {
+  animation: bobigo-dizzy 0.72s ease-in-out 3;
+}
+.bobigo-mascot.is-squash {
+  animation: bobigo-squash 0.42s linear;
+}
+.bobigo-say {
+  position: absolute;
+  left: 50%;
+  bottom: 98%;
+  z-index: 1;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px -16px rgb(0 0 0 / 35%);
+  transform: translateX(-50%);
+  animation: bobigo-pop 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+@keyframes bobigo-breathe {
+  50% { transform: translateY(-3.5%) scale(1.012, 0.992); }
+}
+@keyframes bobigo-think {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: translateY(-5%) rotate(2.2deg); }
+}
+@keyframes bobigo-doze {
+  0%, 100% { transform: translateY(1.5%) rotate(-1deg); }
+  50% { transform: translateY(2.5%) scale(1.02, 0.975) rotate(1deg); }
+}
+@keyframes bobigo-dizzy {
+  25% { transform: rotate(-9deg) translate(-3%, 1%); }
+  75% { transform: rotate(9deg) translate(3%, 1%); }
+}
+@keyframes bobigo-squash {
+  18% { transform: scale(1.1, 0.86); }
+  45% { transform: scale(0.95, 1.08); }
+  72% { transform: scale(1.03, 0.97); }
+}
+@keyframes bobigo-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bobigo-mascot,
+  .bobigo-mascot-body,
+  .bobigo-say {
+    animation: none !important;
+  }
+}

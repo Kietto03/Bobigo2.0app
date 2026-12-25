@@ -1,3 +1,4 @@
+import { BRAND } from '@/constants/brand'
 import { useState } from 'react'
 
 interface GlobalErrorProps {
@@ -50,7 +51,7 @@ export default function GlobalError({ error }: GlobalErrorProps) {
           <a
             rel="noopener noreferrer"
             className="text-accent! hover:underline"
-            href="https://discord.gg/FTk2MvZwJH"
+            href={BRAND.issuesUrl}
             target="_blank"
           >
             contact us

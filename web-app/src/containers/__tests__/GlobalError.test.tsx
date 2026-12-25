@@ -69,7 +69,7 @@ describe('GlobalError Component', () => {
     render(<GlobalError error={error} />)
 
     const contactLink = screen.getByText('contact us')
-    expect(contactLink).toHaveAttribute('href', 'https://discord.gg/FTk2MvZwJH')
+    expect(contactLink).toHaveAttribute('href', 'https://github.com/Kietto03/Bobigo2.0app/issues/new')
     expect(contactLink).toHaveAttribute('target', '_blank')
     expect(contactLink).toHaveAttribute('rel', 'noopener noreferrer')
   })

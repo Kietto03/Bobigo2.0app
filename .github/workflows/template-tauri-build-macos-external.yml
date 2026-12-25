@@ -88,7 +88,7 @@ jobs:
           if [ "${{ inputs.channel }}" != "stable" ]; then
             chmod +x .github/scripts/rename-tauri-app.sh
             .github/scripts/rename-tauri-app.sh ./src-tauri/tauri.conf.json ${{ inputs.channel }}
-            ctoml ./src-tauri/Cargo.toml package.name "Jane-${{ inputs.channel }}"
+            ctoml ./src-tauri/Cargo.toml package.name "Bobigo-Studio-${{ inputs.channel }}"
             ctoml ./src-tauri/Cargo.toml dependencies.tauri.features[] "devtools"
             chmod +x .github/scripts/rename-workspace.sh
             .github/scripts/rename-workspace.sh ./package.json ${{ inputs.channel }}

@@ -68,7 +68,7 @@ pub struct LocalToolStatus {
     /// Whether Jane can install it on this OS without a terminal.
     pub can_install: bool,
     /// Whether the copy found is the one Jane installed itself (Splash:
-    /// the official release in `~/.jane/splash`). Always false for tools the
+    /// the official release in `~/.bobigo/splash`). Always false for tools the
     /// user installed some other way.
     pub managed: bool,
 }
@@ -90,7 +90,7 @@ pub fn splash_tarball_url() -> String {
 
 /// Where Jane keeps its own copy of Splash.
 pub(crate) fn jane_splash_dir(home: &Path) -> PathBuf {
-    home.join(".jane").join("splash")
+    home.join(".bobigo").join("splash")
 }
 
 /// Splash.app, when installed. Its GUI executable is never run as the CLI.
@@ -288,7 +288,7 @@ mod tests {
         let home = Path::new("/Users/u");
         let splash = known_locations(LocalTool::Splash, home);
         if cfg!(target_os = "macos") {
-            assert_eq!(splash[0], home.join(".jane/splash/splash"));
+            assert_eq!(splash[0], home.join(".bobigo/splash/splash"));
         }
         assert!(splash.iter().all(|p| !p.ends_with("Contents/MacOS/Splash")));
     }

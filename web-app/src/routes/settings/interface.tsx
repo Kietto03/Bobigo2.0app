@@ -66,9 +66,9 @@ function InterfaceSettings() {
                 actions={<FontSizeSwitcher />}
               />
               <CardItem
-                title="Accent color"
-                description="Customize the accent color of the application."
-                className="flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-y-2"
+                title={t('bobigo:palette')}
+                description={t('bobigo:paletteDesc')}
+                className="flex-col items-start gap-y-3"
                 actions={<AccentColorPicker />}
               />
               <CardItem

@@ -48,7 +48,7 @@ describe('useInterfaceSettings', () => {
     const { result } = renderHook(() => useInterfaceSettings())
 
     expect(result.current.fontSize).toBe('16px')
-    expect(result.current.accentColor).toBe('gray')
+    expect(result.current.accentColor).toBe('bobigo')
     expect(result.current.notificationPosition).toBe('top-right')
     expect(typeof result.current.setFontSize).toBe('function')
     expect(typeof result.current.setAccentColor).toBe('function')
@@ -70,10 +70,11 @@ describe('useInterfaceSettings', () => {
       const { result } = renderHook(() => useInterfaceSettings())
 
       act(() => {
-        result.current.setAccentColor('blue')
+        result.current.setAccentColor('indigo')
       })
 
-      expect(result.current.accentColor).toBe('blue')
+      expect(result.current.accentColor).toBe('indigo')
+      expect(document.documentElement.dataset.palette).toBe('indigo')
     })
 
     it('should not update for invalid accent color', () => {
@@ -101,7 +102,7 @@ describe('useInterfaceSettings', () => {
     // Change some values first
     act(() => {
       result.current.setFontSize('18px')
-      result.current.setAccentColor('blue')
+      result.current.setAccentColor('indigo')
     })
 
     // Reset
@@ -110,7 +111,7 @@ describe('useInterfaceSettings', () => {
     })
 
     expect(result.current.fontSize).toBe('16px')
-    expect(result.current.accentColor).toBe('gray')
+    expect(result.current.accentColor).toBe('bobigo')
     expect(result.current.notificationPosition).toBe('top-right')
   })
 

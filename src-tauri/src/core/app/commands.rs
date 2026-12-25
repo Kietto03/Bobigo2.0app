@@ -5,7 +5,7 @@ use std::{
 #[cfg(not(feature = "cli"))]
 use tauri::{AppHandle, Runtime, State};
 
-use super::constants::{CONFIGURATION_FILE_NAME, TAURI_BUNDLE_IDENTIFIER};
+use super::constants::{APP_DIR_NAME, CONFIGURATION_FILE_NAME, TAURI_BUNDLE_IDENTIFIER};
 use super::models::AppConfiguration;
 use super::paths;
 #[cfg(not(feature = "cli"))]
@@ -15,7 +15,7 @@ use crate::core::state::AppState;
 
 /// Canonical Jan app support directory (`%APPDATA%/Jan` on Windows).
 fn resolve_human_readable_app_data_dir() -> Option<PathBuf> {
-    paths::data_dir().map(|d| d.join(env!("CARGO_PKG_NAME")))
+    paths::data_dir().map(|d| d.join(APP_DIR_NAME))
 }
 
 /// Tauri bundle-id app support directory (e.g. `%APPDATA%/jan.ai.app` on Windows).
@@ -68,7 +68,7 @@ fn legacy_app_config_candidate_paths(_app_data_dir: &Path) -> Vec<PathBuf> {
 
     #[cfg(target_os = "linux")]
     {
-        let package_name = env!("CARGO_PKG_NAME");
+        let package_name = APP_DIR_NAME;
         if let Some(config_dir) = dirs::config_dir() {
             let legacy = config_dir.join(package_name).join(CONFIGURATION_FILE_NAME);
             if legacy != _app_data_dir.join(CONFIGURATION_FILE_NAME) {
@@ -82,7 +82,7 @@ fn legacy_app_config_candidate_paths(_app_data_dir: &Path) -> Vec<PathBuf> {
 
 #[cfg(not(feature = "cli"))]
 fn app_data_dir_with_fallback<R: Runtime>(app_handle: &tauri::AppHandle<R>) -> PathBuf {
-    let package_name = env!("CARGO_PKG_NAME");
+    let package_name = APP_DIR_NAME;
     paths::data_dir_for(app_handle)
         .unwrap_or_else(|err| {
             log::error!("Failed to get data directory: {err}. Using home directory instead.");
@@ -104,7 +104,7 @@ fn app_data_dir_with_fallback<R: Runtime>(app_handle: &tauri::AppHandle<R>) -> P
 /// with fallback recovery from bundle-id location when needed.
 pub fn resolve_config_file_path() -> PathBuf {
     let app_data = resolve_human_readable_app_data_dir().unwrap_or_else(|| {
-        let package_name = env!("CARGO_PKG_NAME");
+        let package_name = APP_DIR_NAME;
         let home = std::env::var("HOME")
             .or_else(|_| std::env::var("USERPROFILE"))
             .unwrap_or_default();
@@ -164,7 +164,7 @@ pub fn resolve_jan_data_folder() -> PathBuf {
     }
 
     // Default: data_dir/Jan/data  (mirrors default_data_folder_path)
-    let app_name = std::env::var("APP_NAME").unwrap_or_else(|_| "Jane".to_string());
+    let app_name = std::env::var("APP_NAME").unwrap_or_else(|_| APP_DIR_NAME.to_string());
     if let Some(data_dir) = paths::data_dir() {
         return data_dir.join(&app_name).join("data");
     }
@@ -283,7 +283,7 @@ pub fn get_jan_data_folder_path<R: Runtime>(app_handle: tauri::AppHandle<R>) -> 
                 // never cleaned up, and in the crate root they piled up as
                 // untracked folders after every `cargo test`.
                 let path = std::env::temp_dir()
-                    .join("jane-test-data")
+                    .join("bobigo-test-data")
                     .join(format!("test-data-{unique_id:?}-{timestamp}"));
                 let _ = fs::create_dir_all(&path);
                 *dir = Some(path);

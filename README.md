@@ -1,48 +1,55 @@
-# Jane — Local AI Desktop App
+<p align="center">
+  <img src="web-app/public/images/bobigo-logo.png" alt="Bobigo" width="128" height="128">
+</p>
 
-Jane is an open-source, privacy-first fork of [Jan](https://github.com/janhq/jan) designed for both non-technical and technical users. Download and run local LLMs with full control, zero telemetry, and hardware-aware model guidance.
+# Bobigo Studio
 
-## Features
+Ứng dụng AI chạy ngay trên máy của bạn: tải model, chat, đọc tài liệu và giao việc cho agent mà không cần gửi dữ liệu lên cloud.
 
-- **Device Fit & Live Memory Estimates**: Automatic tok/s, RAM/VRAM, and disk estimates based on your machine's real hardware and measured bandwidth.
-- **Built-in & External Engines**: Built-in **llama.cpp** and **MLX** (Apple Silicon), plus first-class integration with **Ollama**, **LM Studio**, and **Hugging Face CLI** from the Engines page.
-- **Hub & My Models**: Search the curated catalog, Hugging Face GGUF/MLX repos, and Ollama Library; manage all downloaded models across engines in one place.
-- **Cloud & MCP Support**: Connect to OpenAI, Anthropic, OpenRouter, Mistral, Groq, and MCP servers.
-- **Privacy First**: Runs locally with isolated `Jane` data & keyring namespaces and no analytics/telemetry.
-- **English & Vietnamese UI**: Full Vietnamese translation alongside English and community locales.
+*A local-first desktop AI app: run models, chat, read documents and hand tasks to an agent on your own computer.*
 
-## Download
+Bobigo Studio được xây dựng trên [Jane](https://github.com/4l0ne4ever/jane), một bản fork của [Jan](https://github.com/janhq/jan). Xem [NOTICE.md](NOTICE.md).
 
-Download installers for macOS (Apple Silicon / Universal), Windows x64, and Linux x64 (`.deb` / `.AppImage`) from [GitHub Releases](https://github.com/4l0ne4ever/jane/releases).
+## Tính năng
 
-## Build from Source
+- **Chạy model trên máy** bằng llama.cpp và MLX (Apple Silicon), hoặc qua Ollama, LM Studio, Splash.
+- **Ước tính trước khi tải:** tốc độ, RAM/VRAM và dung lượng đĩa theo đúng phần cứng của bạn.
+- **Kết nối server có sẵn:** mọi API kiểu OpenAI, các nhà cung cấp cloud và MCP server.
+- **Local-first:** dữ liệu nằm trong thư mục `Bobigo Studio` trên máy, khóa API nằm trong keychain của hệ điều hành.
+- **Tiếng Việt mặc định**, kèm tiếng Anh và 15 ngôn ngữ khác.
 
-### Prerequisites
+## Thiết kế
 
-- Node.js ≥ 20.0.0
-- Yarn ≥ 4.5.3 (`corepack enable`)
-- Make ≥ 3.81
-- Rust (for Tauri)
-- (macOS Apple Silicon only) MetalToolchain: `xcodebuild -downloadComponent MetalToolchain`
+Theo phong cách Modern của Bobigo AI Studio: nền trung tính, viền mảnh, phông hệ thống; màu chủ đề chỉ dùng để nhấn (tin nhắn của bạn, nút chính, mục đang chọn). Có 5 bảng màu, mỗi bảng có chế độ sáng và tối: Bobigo, Indigo, Evergreen, Amethyst, Porcelain.
 
-### Quick Start
+| Muốn đổi | Sửa ở |
+|---|---|
+| Màu | `web-app/src/index.css` (token theo `data-palette`) |
+| Robot Bobigo | `web-app/src/components/BobigoMascot.tsx`, `web-app/src/lib/mascot.ts` |
+| Tên app và các link | `web-app/src/constants/brand.ts`, `src-tauri/tauri.conf.json` |
+| Câu chữ của Bobigo | `web-app/src/locales/{vn,en}/bobigo.json` |
+
+Tên nội bộ trong code (`jane_*`, `@janhq/*`, namespace `jane:`, binary `Jan-Desktop`) được giữ nguyên để dễ lấy bản mới từ upstream.
+
+## Build
+
+Cần Node.js ≥ 20, Yarn ≥ 4.5.3 (`corepack enable`), Rust, CMake và Command Line Tools của Xcode.
 
 ```bash
-git clone https://github.com/4l0ne4ever/jane
-cd jane
-make dev
+make dev                          # chạy bản phát triển
+bash scripts/package-mac-local.sh # đóng gói .dmg cho Apple Silicon, không cần Xcode đầy đủ
+yarn test                         # test
 ```
 
-Available make targets:
-- `make dev` — Full development setup and launch
-- `make build` — Production build
-- `make test` — Run tests and linting
-- `make clean` — Clean build artifacts
+Bản đóng gói này ký ad-hoc, nên lần đầu mở trên máy khác cần vào **System Settings → Privacy & Security → Open Anyway**. App chưa có kênh tự cập nhật.
 
-## License
+## Lấy bản mới từ Jane
 
-Apache 2.0
+```bash
+git remote add upstream https://github.com/4l0ne4ever/jane.git
+git fetch upstream && git merge upstream/main
+```
 
-## Acknowledgements
+## Giấy phép
 
-Jane builds on [Jan](https://github.com/janhq/jan), [llama.cpp](https://github.com/ggerganov/llama.cpp), [MLX](https://github.com/ml-explore/mlx), and [Tauri](https://tauri.app/).
+Apache 2.0, xem [LICENSE](LICENSE). Logo và nhân vật robot Bobigo là nhận diện thương hiệu của Bobigo.

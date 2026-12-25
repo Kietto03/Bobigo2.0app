@@ -1,0 +1,25 @@
+{
+  "hello": "Hi, I'm",
+  "palette": "Palette",
+  "paletteDesc": "Bobigo's colour themes. Each one follows the light or dark mode above.",
+  "mascot": {
+    "morning": "Good morning! What's first today? ☀️",
+    "lunch": "Almost lunchtime, don't skip it 🍜",
+    "afternoon": "Productive afternoon, let's go 💪",
+    "evening": "Evening already. Want a quick recap of today? 📝",
+    "late": "It's late, don't stay up too long 🌙",
+    "poke1": "Hehe, that tickles!",
+    "poke2": "Yes? I'm here!",
+    "poke3": "Poke me more and I'll get dizzy 😵",
+    "poke4": "Need a summary? Just drop a file into the chat 📄",
+    "poke5": "Bobigo reporting! 🙋"
+  },
+  "advanced": "Advanced",
+  "verify": "Verify",
+  "fontSize": {
+    "14px": "Small",
+    "16px": "Medium",
+    "18px": "Large",
+    "20px": "Extra Large"
+  }
+}

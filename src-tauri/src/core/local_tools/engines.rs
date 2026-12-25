@@ -456,7 +456,7 @@ pub async fn link_model_into_lmstudio<R: Runtime>(
     let mmproj = mmproj_path.map(PathBuf::from);
     for p in std::iter::once(&src).chain(mmproj.as_ref()) {
         if !source_allowed(&jane_data, p) {
-            return Err(format!("{} is not a model Jane knows", p.display()));
+            return Err(format!("{} is not a model Bobigo Studio knows", p.display()));
         }
     }
     let root = super::commands::lmstudio_models_root(&home);
@@ -539,12 +539,12 @@ pub async fn link_gguf_into_ollama<R: Runtime>(
     let jane_data = crate::core::app::commands::get_jan_data_folder_path(app);
     let src = PathBuf::from(&source);
     if !source_allowed(&jane_data, &src) {
-        return Err(format!("{source} is not a model Jane knows"));
+        return Err(format!("{source} is not a model Bobigo Studio knows"));
     }
     if !valid_ollama_name(&name) {
         return Err(format!("Invalid Ollama model name: {name}"));
     }
-    let host = local_ollama_host(&host).ok_or("Jane links models only into the Ollama on this machine")?;
+    let host = local_ollama_host(&host).ok_or("Bobigo Studio links models only into the Ollama on this machine")?;
     if !split_siblings(&src).is_empty() {
         return Err("Ollama cannot use a GGUF split across files".into());
     }
@@ -816,11 +816,11 @@ pub struct JaneModelFiles {
 
 pub(crate) fn jane_model_files_in(jane_data: &Path, engine: &str, model_id: &str) -> Result<JaneModelFiles, String> {
     if !matches!(engine, "llamacpp" | "mlx") {
-        return Err(format!("{engine} is not one of Jane's engines"));
+        return Err(format!("{engine} is not one of Bobigo Studio's engines"));
     }
     let rel = safe_relative(model_id).ok_or("Invalid model id")?;
     let yml = jane_data.join(engine).join("models").join(rel).join("model.yml");
-    let cfg = super::scan::read_model_yml(&yml, jane_data).ok_or("Jane has no such model")?;
+    let cfg = super::scan::read_model_yml(&yml, jane_data).ok_or("Bobigo Studio has no such model")?;
     let mut path = cfg.model_path.canonicalize().map_err(|e| format!("The model's file is gone: {e}"))?;
     // An MLX model may name its weights file; the folder is the model.
     if engine == "mlx" && path.is_file() {

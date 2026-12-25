@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { route } from '@/constants/routes'
+import { BRAND } from '@/constants/brand'
 import SettingsMenu from '@/containers/SettingsMenu'
 import HeaderPage from '@/containers/HeaderPage'
 import { Switch } from '@/components/ui/switch'
@@ -14,8 +15,7 @@ import { FactoryResetDialog } from '@/containers/dialogs'
 import type { FactoryResetOptions } from '@/services/app/types'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import {
-  IconBrandDiscord,
-  IconBrandGithub,
+    IconBrandGithub,
   IconExternalLink,
   IconFolder,
   IconLogs,
@@ -394,25 +394,7 @@ function General() {
             </Card>
 
             {/* Advanced - Desktop only */}
-            <Card title="Advanced">
-              {IS_TAURI && (
-                <CardItem
-                  title={t('settings:general.janCli')}
-                  description={t('settings:general.janCliDesc')}
-                  actions={
-                    <a
-                      href="https://www.jan.ai/docs/agent/quickstart"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <div className="flex items-center gap-1">
-                        <span>{t('settings:general.janCliSetupGuide')}</span>
-                        <IconExternalLink size={14} />
-                      </div>
-                    </a>
-                  }
-                />
-              )}
+            <Card title={t('bobigo:advanced')}>
               <CardItem
                 title={t('settings:others.resetFactory', {
                   ns: 'settings',
@@ -520,7 +502,7 @@ function General() {
                         }
                       }}
                     >
-                      Verify
+                      {t('bobigo:verify')}
                     </Button>
                   </div>
                 }
@@ -534,7 +516,7 @@ function General() {
                 description={t('settings:general.documentationDesc')}
                 actions={
                   <a
-                    href="https://jan.ai/docs"
+                    href={BRAND.docsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -550,7 +532,7 @@ function General() {
                 description={t('settings:general.releaseNotesDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan/releases"
+                    href={BRAND.releasesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -570,7 +552,7 @@ function General() {
                 description={t('settings:general.githubDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan"
+                    href={BRAND.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -578,22 +560,6 @@ function General() {
                         size={18}
                         className="text-muted-foreground"
                       />
-                  </a>
-                }
-              />
-              <CardItem
-                title={t('settings:general.discord')}
-                description={t('settings:general.discordDesc')}
-                actions={
-                  <a
-                    href="https://discord.com/invite/FTk2MvZwJH"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IconBrandDiscord
-                      size={18}
-                      className="text-muted-foreground"
-                    />
                   </a>
                 }
               />
@@ -606,7 +572,7 @@ function General() {
                 description={t('settings:general.reportAnIssueDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan/issues/new"
+                    href={BRAND.issuesUrl}
                     target="_blank"
                   >
                     <div className="flex items-center gap-1">

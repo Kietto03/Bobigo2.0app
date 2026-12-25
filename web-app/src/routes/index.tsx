@@ -2,6 +2,8 @@
 import { createFileRoute, useSearch } from '@tanstack/react-router'
 import ChatInput from '@/containers/ChatInput'
 import HeaderPage from '@/containers/HeaderPage'
+import { BobigoMascot } from '@/components/BobigoMascot'
+import { BRAND } from '@/constants/brand'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { useTools } from '@/hooks/useTools'
 import { cn } from '@/lib/utils'
@@ -90,14 +92,15 @@ function Index() {
             'mx-auto w-full px-6 md:w-4/5 xl:w-4/6 -mt-20',
           )}
         >
-          <div className={cn('text-center mb-4')}>
-            <h1
-              className={cn(
-                'text-2xl mt-2 font-studio font-medium',
-              )}
-            >
-              {t('chat:description')}
+          <div className="mb-6 flex flex-col items-center text-center">
+            <BobigoMascot size={132} interactive />
+            <h1 className="mt-3 font-studio text-3xl font-semibold tracking-tight">
+              {t('bobigo:hello')}{' '}
+              <span className="text-primary">{BRAND.assistantName}</span>
             </h1>
+            <p className="mt-1.5 text-base text-muted-foreground">
+              {t('chat:description')}
+            </p>
           </div>
           <div className="flex-1 shrink-0">
             <ChatInput

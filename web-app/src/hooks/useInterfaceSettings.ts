@@ -2,7 +2,6 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { localStorageKey } from '@/constants/localStorage'
 import { backendStorage } from '@/lib/backendStorage'
-import { useTheme } from './useTheme'
 import {
   getDefaultNotificationPosition,
   isNotificationPosition,
@@ -11,98 +10,28 @@ import {
 
 export type FontSize = '14px' | '15px' | '16px' | '18px' | '20px'
 
+/**
+ * Bobigo's themes. The colours themselves live in index.css, keyed by
+ * `data-palette` and the light/dark mode; `swatch` is only for the picker.
+ */
 export const ACCENT_COLORS = [
-  {
-    name: 'Gray',
-    value: 'gray',
-    thumb: '#3F3F46',
-    primary: '#f17455',
-    sidebar: { light: '#f1f1f1', dark: '#171717' },
-  },
-  {
-    name: 'Red',
-    value: 'red',
-    thumb: '#F0614B',
-    primary: '#F0614B',
-    sidebar: { light: '#F3CBC4', dark: '#5E1308' },
-  },
-  {
-    name: 'Orange',
-    value: 'orange',
-    thumb: '#E9A23F',
-    primary: '#E9A23F',
-    sidebar: { light: '#F3DFC4', dark: '#5C3A0A' },
-  },
-  {
-    name: 'Green',
-    value: 'green',
-    thumb: '#88BA42',
-    primary: '#88BA42',
-    sidebar: { light: '#DFF3C4', dark: '#374B1B' },
-  },
-  {
-    name: 'Emerald',
-    value: 'emerald',
-    thumb: '#38AB51',
-    primary: '#38AB51',
-    sidebar: { light: '#C4F3CE', dark: '#194D24' },
-  },
-  {
-    name: 'Teal',
-    value: 'teal',
-    thumb: '#38AB8D',
-    primary: '#38AB8D',
-    sidebar: { light: '#C4F3E6', dark: '#194D3F' },
-  },
-  {
-    name: 'Cyan',
-    value: 'cyan',
-    thumb: '#45BBDE',
-    primary: '#45BBDE',
-    sidebar: { light: '#C4E8F3', dark: '#0F4657' },
-  },
-  {
-    name: 'Blue',
-    value: 'blue',
-    thumb: '#456BDE',
-    primary: '#456BDE',
-    sidebar: { light: '#C4D0F3', dark: '#0F2157' },
-  },
-  {
-    name: 'Purple',
-    value: 'purple',
-    thumb: '#865EEA',
-    primary: '#865EEA',
-    sidebar: { light: '#D2C4F3', dark: '#220C5A' },
-  },
-  {
-    name: 'Pink',
-    value: 'pink',
-    thumb: '#D55EF3',
-    primary: '#D55EF3',
-    sidebar: { light: '#FFDAE9', dark: '#4D075F' },
-  },
-  {
-    name: 'Rose',
-    value: 'rose',
-    thumb: '#F655B8',
-    primary: '#F655B8',
-    sidebar: { light: '#F3C4E1', dark: '#61053E' },
-  },
+  { name: 'Bobigo', value: 'bobigo', swatch: { light: '#e11d48', dark: '#ef233c' } },
+  { name: 'Indigo', value: 'indigo', swatch: { light: '#4f5bd5', dark: '#6d7bff' } },
+  { name: 'Evergreen', value: 'evergreen', swatch: { light: '#0f7a51', dark: '#22c98a' } },
+  { name: 'Amethyst', value: 'amethyst', swatch: { light: '#8b45d8', dark: '#b06bff' } },
+  { name: 'Porcelain', value: 'porcelain', swatch: { light: '#2f6bff', dark: '#4d80ff' } },
 ] as const
 
 export type AccentColorValue = (typeof ACCENT_COLORS)[number]['value']
-const DEFAULT_ACCENT_COLOR: AccentColorValue = 'gray'
+const DEFAULT_ACCENT_COLOR: AccentColorValue = 'bobigo'
 
-const applyAccentColorToDOM = (colorValue: string, isDark: boolean) => {
-  const color = ACCENT_COLORS.find((c) => c.value === colorValue)
-  if (!color) return
+const isAccentColor = (value: unknown): value is AccentColorValue =>
+  ACCENT_COLORS.some((c) => c.value === value)
 
-  const root = document.documentElement
-  const sidebarColor = isDark ? color.sidebar.dark : color.sidebar.light
-
-  root.style.setProperty('--sidebar', sidebarColor)
-  root.style.setProperty('--primary', color.primary)
+export const applyAccentColorToDOM = (color: string) => {
+  document.documentElement.dataset.palette = isAccentColor(color)
+    ? color
+    : DEFAULT_ACCENT_COLOR
 }
 
 export const MESSAGE_ZOOM_LEVELS = [0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2]
@@ -224,8 +153,6 @@ export const useInterfaceSettings = create<InterfaceSettingsState>()(
       return {
         ...defaultState,
         resetInterface: () => {
-          const { isDark } = useTheme.getState()
-
           // Reset font size
           document.documentElement.style.setProperty(
             '--font-size-base',
@@ -233,7 +160,7 @@ export const useInterfaceSettings = create<InterfaceSettingsState>()(
           )
 
           // Reset accent color preset
-          applyAccentColorToDOM(DEFAULT_ACCENT_COLOR, isDark)
+          applyAccentColorToDOM(DEFAULT_ACCENT_COLOR)
 
           // Update state
           set({
@@ -250,11 +177,9 @@ export const useInterfaceSettings = create<InterfaceSettingsState>()(
         },
 
         setAccentColor: (color: AccentColorValue) => {
-          const colorExists = ACCENT_COLORS.find((c) => c.value === color)
-          if (!colorExists) return
+          if (!isAccentColor(color)) return
 
-          const { isDark } = useTheme.getState()
-          applyAccentColorToDOM(color, isDark)
+          applyAccentColorToDOM(color)
           set({ accentColor: color })
         },
 
@@ -334,12 +259,11 @@ export const useInterfaceSettings = create<InterfaceSettingsState>()(
 
           state.messageZoom = sanitizeMessageZoom(state.messageZoom)
 
-          // Get the current theme state
-          const { isDark } = useTheme.getState()
-
           // Apply accent color preset
-          const accentColorValue = state.accentColor || DEFAULT_ACCENT_COLOR
-          applyAccentColorToDOM(accentColorValue, isDark)
+          if (!isAccentColor(state.accentColor)) {
+            state.accentColor = DEFAULT_ACCENT_COLOR
+          }
+          applyAccentColorToDOM(state.accentColor)
 
           if (
             !state.notificationPosition ||
@@ -376,18 +300,3 @@ export const useInterfaceSettings = create<InterfaceSettingsState>()(
     }
   )
 )
-
-// Subscribe to theme changes to update accent color sidebar variant
-let prevIsDark = useTheme.getState().isDark
-const unsubscribeTheme = useTheme.subscribe((state) => {
-  if (state.isDark !== prevIsDark) {
-    prevIsDark = state.isDark
-    const { accentColor } = useInterfaceSettings.getState()
-    applyAccentColorToDOM(accentColor, state.isDark)
-  }
-})
-
-// Detach the module-level subscription on HMR so reloads don't stack listeners.
-if (import.meta.hot) {
-  import.meta.hot.dispose(() => unsubscribeTheme())
-}

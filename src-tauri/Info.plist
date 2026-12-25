@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleIdentifier</key>
-  <string>app.jane.desktop</string>
+  <string>vn.amigo.bobigo.studio</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>app.jane.desktop</string>
+      <string>vn.amigo.bobigo.studio</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>jane</string>
+        <string>bobigo</string>
       </array>
     </dict>
   </array>
   <key>NSLocalNetworkUsageDescription</key>
-  <string>Jane connects to model servers on your local network, such as Ollama and LM Studio.</string>
+  <string>Bobigo Studio connects to model servers on your local network, such as Ollama and LM Studio.</string>
 </dict>
 </plist>

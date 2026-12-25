@@ -1,6 +1,6 @@
 import { useAppState } from '@/hooks/useAppState'
 import { useCoworkRun } from '@/hooks/useCoworkRun'
-import { Loader } from 'lucide-react'
+import { BobigoMascot } from '@/components/BobigoMascot'
 import { useParams } from '@tanstack/react-router'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
@@ -99,7 +99,7 @@ export function PromptProgress({
       )}
     >
       <div className="flex items-center gap-2 text-sm">
-        <Loader className="animate-spin w-3.5 h-3.5 text-primary shrink-0" />
+        <BobigoMascot size={28} mood="thinking" className="-my-1.5" />
         <span className="font-medium text-foreground">{label}</span>
       </div>
       {showReading && !loadingModel && (

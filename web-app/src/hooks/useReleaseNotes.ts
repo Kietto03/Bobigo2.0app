@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // stores/useReleaseStore.ts
 import { create } from 'zustand'
+import { BRAND } from '@/constants/brand'
 
 type Release = {
   tag_name: string
@@ -25,7 +26,7 @@ export const useReleaseNotes = create<ReleaseState>((set) => ({
     set({ loading: true, error: null })
     try {
       const res = await fetch(
-        'https://api.github.com/repos/4l0ne4ever/jane/releases'
+        BRAND.releasesApiUrl
       )
       if (!res.ok) throw new Error('Failed to fetch releases')
       const releases = await res.json()
