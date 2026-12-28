@@ -4,6 +4,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 // prompt paragraph that describes it.
 const h = vi.hoisted(() => ({
   shellEnabled: true,
+  capabilities: ['tools'] as string[],
   sandbox: true,
   schemas: vi.fn(),
   threads: {} as Record<string, unknown>,
@@ -35,7 +36,7 @@ vi.mock('@/hooks/useToolAvailable', () => ({
 vi.mock('@/hooks/useModelProvider', () => ({
   useModelProvider: {
     getState: () => ({
-      selectedModel: { capabilities: ['tools'] },
+      selectedModel: { capabilities: h.capabilities },
       selectedProvider: '',
       getProviderByName: () => null,
     }),
@@ -76,6 +77,7 @@ describe('chat shell switch (#9222)', () => {
   beforeEach(() => {
     h.shellEnabled = true
     h.sandbox = true
+    h.capabilities = ['tools']
     h.threads = {}
     h.schemas.mockReset()
     h.schemas.mockResolvedValue(
@@ -98,6 +100,15 @@ describe('chat shell switch (#9222)', () => {
     await transport.refreshTools()
     expect(Object.keys(transport.getTools())).not.toContain('shell')
     expect(transport.buildAgentToolsSystemInstruction()).toBe('')
+  })
+
+  // Told of a folder but given no tools, a model writes its calls as text.
+  it('says there are no tools instead of naming the folder when the model has them off', () => {
+    h.capabilities = ['completion']
+    h.threads = { 'thread-1': { metadata: { folder: '/Users/me/project' } } }
+    const prompt = transport.buildAgentToolsSystemInstruction()
+    expect(prompt).toContain('No tools are available')
+    expect(prompt).not.toContain('/Users/me/project')
   })
 
   it('does not even ask the sandbox for schemas when the switch is off', async () => {

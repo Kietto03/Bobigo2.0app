@@ -140,5 +140,14 @@
     },
     "deleteTitle": "Delete {{name}}?",
     "deleteBody": "The team's earlier jobs are deleted too and cannot be recovered. Its colleagues stay."
+  },
+  "projectFolder": {
+    "title": "Folder on this computer",
+    "empty": "Choose a folder for the AI to read and work on.",
+    "pick": "Choose a folder (optional)",
+    "note": "The AI reads files in the folder on its own. It asks you before every edit or command.",
+    "toolsOff": "Tools are off for {{model}}, so it cannot read the folder yet.",
+    "toolsUnsupported": "{{model}} cannot use tools. Choose another model to work with the folder.",
+    "enableTools": "Turn on tools"
   }
 }

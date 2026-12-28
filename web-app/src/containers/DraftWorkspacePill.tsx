@@ -1,3 +1,4 @@
+import { ModelToolsNotice } from '@/containers/ModelToolsNotice'
 import { CoworkWorkspacePill } from '@/containers/CoworkWorkspacePill'
 
 /**
@@ -23,6 +24,7 @@ export function DraftWorkspacePill({
         onAttach={onPickFolder}
         onDetach={onDetach}
       />
+      <ModelToolsNotice />
     </div>
   )
 }

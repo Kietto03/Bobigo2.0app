@@ -9,6 +9,7 @@ import {
   useSearch,
 } from '@tanstack/react-router'
 
+import { ModelToolsNotice } from '@/containers/ModelToolsNotice'
 import { ColleagueStage } from '@/components/team/ColleagueStage'
 import HeaderPage from '@/containers/HeaderPage'
 import { ConversationHeaderTitle } from '@/containers/ConversationHeaderTitle'
@@ -2770,6 +2771,7 @@ function ThreadDetail() {
             its fade) runs right up to the composer, with the resting gap kept
             inside the scroll content as pb-4. */}
         <ConversationColumn reserveScrollGutter className="pb-4">
+          {chatFolder.folder && <ModelToolsNotice />}
           <ChatInput
             model={threadModel}
             onSubmit={handleSubmit}

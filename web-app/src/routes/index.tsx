@@ -57,7 +57,7 @@ function Index() {
   const { project, setProject } = useHomeScope()
   const [projectDialogOpen, setProjectDialogOpen] = useState(false)
   const { addFolder, folders: projects } = useThreadManagement()
-  const workspace = useFolderDraft()
+  const workspace = useFolderDraft(project?.path)
 
   const hasValidProviders = hasUsableProvider(providers)
 
@@ -75,8 +75,8 @@ function Index() {
         open={projectDialogOpen}
         onOpenChange={setProjectDialogOpen}
         editingKey={null}
-        onSave={async (name, assistantId) => {
-          const created = await addFolder(name, assistantId)
+        onSave={async (name, assistantId, path) => {
+          const created = await addFolder(name, assistantId, path)
           setProject(created)
           setProjectDialogOpen(false)
         }}
@@ -119,7 +119,7 @@ function Index() {
                 />
               }
               draftFolder={workspace.folder}
-              onDraftFolderUsed={workspace.detach}
+              onDraftFolderUsed={workspace.reset}
             />
           </div>
           <DraftWorkspacePill

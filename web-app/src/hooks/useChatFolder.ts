@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import { useTranslation } from '@/i18n/react-i18next-compat'
-import { useModelProvider } from '@/hooks/useModelProvider'
+import { offerModelTools, useModelTools } from '@/hooks/useModelTools'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { useThreads } from '@/hooks/useThreads'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
@@ -17,7 +17,7 @@ import { isCoworkEnabled } from '@/lib/version'
 export function useChatFolder(threadId: string) {
   const { t } = useTranslation()
   const serviceHub = useServiceHub()
-  const selectedModel = useModelProvider((s) => s.selectedModel)
+  const tools = useModelTools()
   const stored = useThreads((s) => s.threads[threadId]?.metadata?.folder)
   const setThreadFolder = useThreads((s) => s.setThreadFolder)
   // Same availability as a draft's folder: the desktop host, on builds that
@@ -39,18 +39,18 @@ export function useChatFolder(threadId: string) {
   )
 
   const attach = useCallback(async () => {
-    if (!selectedModel) {
+    if (!tools.model) {
       toast.info(t('common:conversationScope.folderSelectModel'))
       return
     }
-    if (!selectedModel.capabilities?.includes('tools')) {
-      toast.info(t('common:conversationScope.folderUnsupported'))
+    if (!tools.supported) {
+      offerModelTools(tools, t)
       return
     }
     const picked = await serviceHub.dialog().open({ directory: true })
     if (typeof picked !== 'string') return
     await save(picked)
-  }, [save, selectedModel, serviceHub, t])
+  }, [save, tools, serviceHub, t])
 
   return useMemo(
     () => ({

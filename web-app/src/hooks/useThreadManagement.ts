@@ -13,7 +13,12 @@ type ThreadManagementState = {
   /** True once the project list has been read; `folders` is not authoritative before that. */
   foldersLoaded: boolean
   setFolders: (folders: ThreadFolder[]) => void
-  addFolder: (name: string, assistantId?: string) => Promise<ThreadFolder>
+  addFolder: (
+    name: string,
+    assistantId?: string,
+    path?: string
+  ) => Promise<ThreadFolder>
+  setFolderPath: (id: string, path: string | undefined) => Promise<void>
   updateFolder: (id: string, name: string, assistantId?: string) => Promise<void>
   deleteFolder: (id: string) => Promise<void>
   deleteFolderWithThreads: (id: string) => Promise<void>
@@ -29,12 +34,18 @@ const useThreadManagementStore = create<ThreadManagementState>()((set, get) => (
     set({ folders, foldersLoaded: true })
   },
 
-  addFolder: async (name, assistantId) => {
+  addFolder: async (name, assistantId, path) => {
     const projectsService = getServiceHub().projects()
-    const newFolder = await projectsService.addProject(name, assistantId)
+    const newFolder = await projectsService.addProject(name, assistantId, path)
     const updatedProjects = await projectsService.getProjects()
     set({ folders: updatedProjects })
     return newFolder
+  },
+
+  setFolderPath: async (id, path) => {
+    const projectsService = getServiceHub().projects()
+    await projectsService.setProjectPath(id, path)
+    set({ folders: await projectsService.getProjects() })
   },
 
   updateFolder: async (id, name, assistantId) => {

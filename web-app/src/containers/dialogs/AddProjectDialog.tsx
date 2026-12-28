@@ -20,7 +20,11 @@ import { useAssistant } from '@/hooks/useAssistant'
 import { AssistantAvatar } from '@/components/AssistantAvatar'
 import { toast } from 'sonner'
 import { useTranslation } from '@/i18n/react-i18next-compat'
-import { ChevronDown, Plus } from 'lucide-react'
+import { ChevronDown, FolderPlus, Plus } from 'lucide-react'
+import { useServiceHub } from '@/hooks/useServiceHub'
+import { supportsCowork } from '@/lib/coworkSync'
+import { basenameOf } from '@/lib/coworkPreview'
+import { isCoworkEnabled } from '@/lib/version'
 import AddEditAssistant from './AddEditAssistant'
 
 interface AddProjectDialogProps {
@@ -33,7 +37,12 @@ interface AddProjectDialogProps {
     updated_at: number
     assistantId?: string
   }
-  onSave: (name: string, assistantId?: string) => Promise<void> | void
+  /** `path` only for a new project created from a folder. */
+  onSave: (
+    name: string,
+    assistantId?: string,
+    path?: string
+  ) => Promise<void> | void
 }
 
 export default function AddProjectDialog({
@@ -50,6 +59,17 @@ export default function AddProjectDialog({
   const { assistants, addAssistant } = useAssistant()
   const [addAssistantDialogOpen, setAddAssistantDialogOpen] = useState(false)
 
+  const [path, setPath] = useState<string>()
+  const serviceHub = useServiceHub()
+  // A project that exists changes its folder on its own page.
+  const canPickFolder = !editingKey && supportsCowork() && isCoworkEnabled()
+  const pickFolder = async () => {
+    const picked = await serviceHub.dialog().open({ directory: true })
+    if (typeof picked !== 'string') return
+    setPath(picked)
+    setName((current) => current.trim() || basenameOf(picked))
+  }
+
   const [saving, setSaving] = useState(false)
   const savingRef = useRef(false)
 
@@ -59,6 +79,7 @@ export default function AddProjectDialog({
     if (open) {
       setName(initialData?.name || '')
       setSelectedAssistantId(initialData?.assistantId)
+      setPath(undefined)
     }
   }, [open, initialData])
 
@@ -83,7 +104,8 @@ export default function AddProjectDialog({
     savingRef.current = true
     setSaving(true)
     try {
-      await onSave(trimmedName, selectedAssistantId)
+      if (path) await onSave(trimmedName, selectedAssistantId, path)
+      else await onSave(trimmedName, selectedAssistantId)
       if (editingKey) {
         toast.success(t('projects.addProjectDialog.updateSuccess', { projectName: trimmedName }))
       } else {
@@ -139,6 +161,28 @@ export default function AddProjectDialog({
               }}
             />
           </div>
+          {canPickFolder && (
+            <div>
+              <span className="mb-1.5 block text-sm font-medium">
+                {t('bobigo:projectFolder.title')}
+              </span>
+              <Button
+                disabled={saving}
+                variant="outline"
+                className="w-full justify-start rounded-md"
+                title={path}
+                onClick={() => void pickFolder()}
+              >
+                <FolderPlus className="size-4 shrink-0 text-muted-foreground" />
+                <span className={path ? 'min-w-0 truncate' : 'text-muted-foreground'}>
+                  {path ?? t('bobigo:projectFolder.pick')}
+                </span>
+              </Button>
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                {t('bobigo:projectFolder.note')}
+              </p>
+            </div>
+          )}
           <div>
             <label className="text-sm font-medium mb-1.5 block">
               {t('projects.addProjectDialog.assistant')}

@@ -14,6 +14,7 @@ import { AvatarEmoji } from '@/containers/AvatarEmoji'
 
 import { FolderPenIcon, MessageCircle, MoreHorizontal, PencilIcon, Trash2 } from 'lucide-react'
 import ProjectFiles from '@/containers/ProjectFiles'
+import { ProjectFolder } from '@/containers/ProjectFolder'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,8 +49,8 @@ function ProjectPageContent() {
 
   // Find the project
   const project = getFolderById(projectId)
-  // A folder attached here is given to the project's next chat.
-  const workspace = useFolderDraft()
+  // Every new chat starts in the project's folder, unless changed for that chat.
+  const workspace = useFolderDraft(project?.path)
 
   // Find the assigned assistant
   const projectAssistant = useMemo(() => {
@@ -142,7 +143,7 @@ function ProjectPageContent() {
                 />
               }
               draftFolder={workspace.folder}
-              onDraftFolderUsed={workspace.detach}
+              onDraftFolderUsed={workspace.reset}
             />
             <DraftWorkspacePill
               folder={workspace.folder}
@@ -229,6 +230,8 @@ function ProjectPageContent() {
                 <span>{t('common:edit')}</span>
               </Button>
             </div>
+
+            <ProjectFolder project={project} />
 
             {/* Files Section */}
             <ProjectFiles projectId={projectId} lng={i18n.language} />

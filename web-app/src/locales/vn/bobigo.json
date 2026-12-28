@@ -140,5 +140,14 @@
     },
     "deleteTitle": "Xóa đội {{name}}?",
     "deleteBody": "Các lần làm việc của đội cũng bị xóa và không khôi phục được. Đồng nghiệp trong đội vẫn còn."
+  },
+  "projectFolder": {
+    "title": "Thư mục trên máy",
+    "empty": "Chọn một thư mục để AI đọc và làm việc với file trong đó.",
+    "pick": "Chọn thư mục (không bắt buộc)",
+    "note": "AI tự đọc file trong thư mục. Trước mỗi lần sửa file hoặc chạy lệnh, AI sẽ hỏi bạn.",
+    "toolsOff": "{{model}} chưa bật công cụ nên chưa đọc được thư mục.",
+    "toolsUnsupported": "{{model}} không dùng được công cụ. Hãy chọn model khác để làm việc với thư mục.",
+    "enableTools": "Bật công cụ"
   }
 }

@@ -8,6 +8,8 @@ export interface ThreadFolder {
   name: string
   updated_at: number
   assistantId?: string
+  /** Folder on this computer that the project's new chats start with. */
+  path?: string
 }
 
 export interface ProjectsService {
@@ -19,12 +21,21 @@ export interface ProjectsService {
   /**
    * Add a new project/folder
    */
-  addProject(name: string, assistantId?: string): Promise<ThreadFolder>
+  addProject(
+    name: string,
+    assistantId?: string,
+    path?: string
+  ): Promise<ThreadFolder>
 
   /**
    * Update a project/folder
    */
   updateProject(id: string, name: string, assistantId?: string): Promise<void>
+
+  /**
+   * Set or clear the folder on disk that a project works in
+   */
+  setProjectPath(id: string, path: string | undefined): Promise<void>
 
   /**
    * Delete a project/folder

@@ -102,4 +102,14 @@ describe('DefaultProjectsService', () => {
     const svc = new DefaultProjectsService()
     expect(await svc.getProjects()).toEqual([])
   })
+
+  it('keeps a project folder through a rename until it is cleared', async () => {
+    localStorage.clear()
+    const svc = new DefaultProjectsService()
+    const { id } = await svc.addProject('App', undefined, '/work/app')
+    await svc.updateProject(id, 'Renamed')
+    expect((await svc.getProjectById(id))?.path).toBe('/work/app')
+    await svc.setProjectPath(id, undefined)
+    expect((await svc.getProjectById(id))?.path).toBeUndefined()
+  })
 })

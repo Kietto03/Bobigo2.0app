@@ -18,6 +18,11 @@ vi.mock('@/i18n/react-i18next-compat', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }))
 vi.mock('sonner', () => ({ toast: mocks }))
+const desktop = vi.hoisted(() => ({ value: false }))
+vi.mock('@/lib/coworkSync', () => ({ supportsCowork: () => desktop.value }))
+vi.mock('@/hooks/useServiceHub', () => ({
+  useServiceHub: () => ({ dialog: () => ({ open: async () => '/work/my-app' }) }),
+}))
 
 function deferred() {
   let resolve!: () => void
@@ -34,6 +39,17 @@ const enterName = (name: string) => fireEvent.change(nameInput(), { target: { va
 beforeEach(() => {
   vi.clearAllMocks()
   mocks.folders = []
+  desktop.value = false
+})
+
+it('creates a project from a folder, named after it', async () => {
+  desktop.value = true
+  const onSave = vi.fn()
+  render(<AddProjectDialog open editingKey={null} onSave={onSave} onOpenChange={vi.fn()} />)
+  fireEvent.click(screen.getByText('bobigo:projectFolder.pick'))
+  await waitFor(() => expect(nameInput()).toHaveValue('my-app'))
+  fireEvent.click(saveButton())
+  await waitFor(() => expect(onSave).toHaveBeenCalledWith('my-app', undefined, '/work/my-app'))
 })
 
 describe('AddProjectDialog persistence', () => {

@@ -1122,6 +1122,12 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
     return { id_slot: CHAT_SLOT_ID, thread_id: threadId }
   }
 
+  /** Whether the selected model takes tools; the same rule the request uses. */
+  private toolsAllowed(): boolean {
+    const model = useModelProvider.getState().selectedModel
+    return model?.capabilities?.includes('tools') ?? this.modelSupportsTools
+  }
+
   /**
    * The system turn for this surface. Whitespace-only prompts collapse to
    * undefined so we don't send a useless system turn that some chat templates
@@ -2115,6 +2121,7 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
    */
   buildWebSearchSystemInstruction(): string {
     if (!useWebSearchConfig.getState().webSearchEnabled) return ''
+    if (!this.toolsAllowed()) return ''
     return [
       '# Web Access',
       'You can search the web with web_search and read pages with web_fetch.',
@@ -2149,11 +2156,22 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
 
   /**
    * Static instruction for the built-in tools chat offers: the sandboxed shell,
-   * and the file tools while a folder is attached. Empty when none of them is
+   * and the file tools while a folder is attached. Says so when the model has
+   * tools off. Empty when none of them is
    * offered, because stating limits for a tool the model was not given only
    * confuses it, and an empty string keeps the prompt prefix stable.
    */
   buildAgentToolsSystemInstruction(): string {
+    if (!this.toolsAllowed()) {
+      // The assistant's own instructions may promise tools. A model that
+      // believes them writes its calls out as text, which nothing runs.
+      return [
+        '# Tools',
+        'No tools are available in this conversation, whatever is said above.',
+        'Never write tool calls. If the request needs files, commands or the',
+        'web, say that tools are turned off for this model.',
+      ].join(' ')
+    }
     const folder = chatFolderOf(this.threadId)
     const shell = useChatShell.getState().shellEnabled && sandboxEnforces()
     const sections: string[] = []

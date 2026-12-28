@@ -220,8 +220,12 @@ export function NavMain({
     }
   ).filter((item) => item.title !== 'common:newAgentChat')
 
-  const handleCreateProject = async (name: string, assistantId?: string) => {
-    const newProject = await addFolder(name, assistantId)
+  const handleCreateProject = async (
+    name: string,
+    assistantId?: string,
+    path?: string
+  ) => {
+    const newProject = await addFolder(name, assistantId, path)
     setProjectDialogOpen(false)
     navigate({
       to: '/project/$projectId',

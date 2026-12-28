@@ -92,4 +92,15 @@ describe('useFolderDraft', () => {
     await act(async () => result.current.attach())
     expect(result.current.folder).toBeNull()
   })
+
+  it("starts every draft in the project's folder and lets one draft differ", async () => {
+    const { result } = renderHook(() => useFolderDraft('/work/project'))
+    expect(result.current.folder).toBe('/work/project')
+    act(() => result.current.detach())
+    expect(result.current.folder).toBeNull()
+    act(() => result.current.reset())
+    expect(result.current.folder).toBe('/work/project')
+    await act(async () => result.current.attach())
+    expect(result.current.folder).toBe('/home/u/app')
+  })
 })

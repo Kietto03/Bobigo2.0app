@@ -37,12 +37,17 @@ export class DefaultProjectsService implements ProjectsService {
     return this.loadFromStorage()
   }
 
-  async addProject(name: string, assistantId?: string): Promise<ThreadFolder> {
+  async addProject(
+    name: string,
+    assistantId?: string,
+    path?: string
+  ): Promise<ThreadFolder> {
     const newProject: ThreadFolder = {
       id: ulid(),
       name,
       updated_at: Date.now(),
       assistantId,
+      ...(path && { path }),
     }
 
     const projects = this.loadFromStorage()
@@ -60,6 +65,16 @@ export class DefaultProjectsService implements ProjectsService {
         : project
     )
     this.saveToStorage(updatedProjects)
+  }
+
+  async setProjectPath(id: string, path: string | undefined): Promise<void> {
+    this.saveToStorage(
+      this.loadFromStorage().map((project) =>
+        project.id === id
+          ? { ...project, path, updated_at: Date.now() }
+          : project
+      )
+    )
   }
 
   async deleteProject(id: string): Promise<void> {

@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useLocation } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useTranslation } from '@/i18n/react-i18next-compat'
-import { useModelProvider } from '@/hooks/useModelProvider'
+import { offerModelTools, useModelTools } from '@/hooks/useModelTools'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { isTemporaryChatSearch } from '@/constants/chat'
 import { supportsCowork } from '@/lib/coworkSync'
@@ -13,12 +13,16 @@ import { isCoworkEnabled } from '@/lib/version'
  * route-local intent: the chat the draft creates starts with it attached
  * (see useChatFolder for a folder on an existing chat), it never carries over
  * to the next draft, and a temporary chat ignores it (it keeps no workspace).
+ * A project's own folder is where each of its drafts starts; picking another
+ * or detaching it changes that one draft only.
  */
-export function useFolderDraft() {
+export function useFolderDraft(projectFolder?: string) {
   const { t } = useTranslation()
   const serviceHub = useServiceHub()
-  const selectedModel = useModelProvider((s) => s.selectedModel)
-  const [folder, setFolder] = useState<string | null>(null)
+  const tools = useModelTools()
+  // undefined: untouched, so the project's folder applies. null: detached.
+  const [picked, setFolder] = useState<string | null>()
+  const folder = picked === undefined ? (projectFolder ?? null) : picked
   const searchStr = useLocation({ select: (location) => location.searchStr })
   const isTemporaryChat = isTemporaryChatSearch(searchStr)
   // Folders need the desktop host; the browser build never offers one, and
@@ -31,20 +35,21 @@ export function useFolderDraft() {
       toast.info(t('common:conversationScope.temporary'))
       return
     }
-    if (!selectedModel) {
+    if (!tools.model) {
       toast.info(t('common:conversationScope.folderSelectModel'))
       return
     }
-    if (!selectedModel.capabilities?.includes('tools')) {
-      toast.info(t('common:conversationScope.folderUnsupported'))
+    if (!tools.supported) {
+      offerModelTools(tools, t)
       return
     }
     const picked = await serviceHub.dialog().open({ directory: true })
     if (typeof picked !== 'string') return
     setFolder(picked)
-  }, [isTemporaryChat, selectedModel, serviceHub, t])
+  }, [isTemporaryChat, tools, serviceHub, t])
 
   const detach = useCallback(() => setFolder(null), [])
+  const reset = useCallback(() => setFolder(undefined), [])
 
   return useMemo(
     () => ({
@@ -52,7 +57,8 @@ export function useFolderDraft() {
       folder: activeFolder,
       attach: () => void attach(),
       detach,
+      reset,
     }),
-    [available, activeFolder, attach, detach]
+    [available, activeFolder, attach, detach, reset]
   )
 }
