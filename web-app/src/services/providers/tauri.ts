@@ -7,7 +7,7 @@ import { providerModels } from '@/constants/models'
 import { EngineManager, SettingComponentProps } from '@janhq/core'
 import { ModelCapabilities } from '@/types/models'
 import { MLX_DEFAULT_CTX_LEN, modelSettings } from '@/lib/predefined'
-import { fetch as fetchTauri } from '@tauri-apps/plugin-http'
+import { providerFetch } from '@/lib/provider-fetch'
 import { invoke } from '@tauri-apps/api/core'
 import { DefaultProvidersService } from './default'
 import { getModelCapabilities } from '@/lib/models'
@@ -22,7 +22,7 @@ import { extensionProviderFetch } from '@/lib/extensions/providers'
 export class TauriProvidersService extends DefaultProvidersService {
   fetch(): typeof fetch {
     // Tauri implementation uses Tauri's fetch to avoid CORS issues
-    return fetchTauri as typeof fetch
+    return providerFetch
   }
 
   async getProviders(): Promise<ModelProvider[]> {
@@ -157,7 +157,7 @@ export class TauriProvidersService extends DefaultProvidersService {
       // A contributed provider is reached only on its extension's checked
       // network path, and never presents itself as the app.
       const extensionFetch = extensionProviderFetch(provider, 'whole')
-      const fetchImpl: typeof globalThis.fetch = extensionFetch ?? fetchTauri
+      const fetchImpl: typeof globalThis.fetch = extensionFetch ?? providerFetch
       const keyChain = providerRemoteApiKeyChain(provider)
       const keyAttempts: (string | undefined)[] =
         keyChain.length > 0 ? keyChain : [undefined]

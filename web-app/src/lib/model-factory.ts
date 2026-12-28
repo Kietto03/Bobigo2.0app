@@ -57,8 +57,8 @@ import { createXai } from '@ai-sdk/xai'
 import { createMistral } from '@ai-sdk/mistral'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { findSessionByModel } from '@janhq/tauri-plugin-llamacpp-api'
-import { fetch as httpFetch } from '@tauri-apps/plugin-http'
 import { loopbackFetch } from './loopback-fetch'
+import { providerFetch } from './provider-fetch'
 import { hasAudioSentinel, splitAudioSentinels } from './audio-sentinel'
 import { hasVideoSentinel, splitVideoSentinels } from './video-sentinel'
 import {
@@ -898,7 +898,7 @@ function getRuntimeFetch(): typeof globalThis.fetch {
     typeof maybeWindow.__TAURI_INTERNALS__ !== 'undefined'
 
   return isPlatformTauri() && hasTauriRuntime
-    ? (httpFetch as typeof globalThis.fetch)
+    ? providerFetch
     : globalThis.fetch
 }
 

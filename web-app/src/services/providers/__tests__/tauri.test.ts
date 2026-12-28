@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // Mock all external dependencies before imports
-vi.mock('@tauri-apps/plugin-http', () => ({
-  fetch: vi.fn(),
+vi.mock('@/lib/provider-fetch', () => ({
+  providerFetch: vi.fn(),
 }))
 
 vi.mock('@tauri-apps/api/core', () => ({
@@ -77,7 +77,7 @@ vi.mock('@/lib/shortcuts/platform', () => ({
   },
 }))
 
-import { fetch as fetchTauri } from '@tauri-apps/plugin-http'
+import { providerFetch } from '@/lib/provider-fetch'
 import { invoke } from '@tauri-apps/api/core'
 import { EngineManager } from '@janhq/core'
 import { providerRemoteApiKeyChain } from '@/lib/provider-api-keys'
@@ -94,7 +94,7 @@ describe('TauriProvidersService', () => {
 
   describe('fetch', () => {
     it('returns Tauri fetch', () => {
-      expect(svc.fetch()).toBe(fetchTauri)
+      expect(svc.fetch()).toBe(providerFetch)
     })
   })
 
@@ -253,7 +253,7 @@ describe('TauriProvidersService', () => {
       // It does not present itself as the app to a local server.
       const init = extensionFetch.mock.calls[0] as unknown as [string, RequestInit]
       expect(init[1].headers).not.toHaveProperty('Origin')
-      expect(fetchTauri).not.toHaveBeenCalled()
+      expect(providerFetch).not.toHaveBeenCalled()
     })
 
     it('refuses an extension provider whose extension has no network path', async () => {
@@ -264,7 +264,7 @@ describe('TauriProvidersService', () => {
           source: { extensionId: 'acme.dev' },
         })
       ).rejects.toThrow()
-      expect(fetchTauri).not.toHaveBeenCalled()
+      expect(providerFetch).not.toHaveBeenCalled()
     })
 
     it('throws if no base_url', async () => {
@@ -273,7 +273,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('returns model ids from data.data format', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [{ id: 'model-1' }, { id: 'model-2' }] }),
@@ -284,7 +284,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('returns model ids from array format', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue([{ id: 'a' }, { id: 'b' }]),
@@ -295,7 +295,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('returns model ids from data.models format', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ models: ['m1', 'm2'] }),
@@ -306,7 +306,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('returns empty for unexpected format', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ unexpected: true }),
@@ -319,7 +319,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws structured error on 401', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: false,
         status: 401,
         statusText: 'Unauthorized',
@@ -332,7 +332,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('does not tag an HTTP status error as unreachable', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: false,
         status: 401,
         statusText: 'Unauthorized',
@@ -344,7 +344,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws structured error on 403', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: false,
         status: 403,
         statusText: 'Forbidden',
@@ -357,7 +357,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws structured error on 404', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: false,
         status: 404,
         statusText: 'Not Found',
@@ -370,7 +370,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws generic error on other status codes', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: false,
         status: 500,
         statusText: 'Server Error',
@@ -383,7 +383,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws connection error on fetch failure', async () => {
-      vi.mocked(fetchTauri).mockRejectedValueOnce(new Error('fetch failed'))
+      vi.mocked(providerFetch).mockRejectedValueOnce(new Error('fetch failed'))
 
       const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
       await expect(svc.fetchModelsFromProvider(baseProvider))
@@ -392,7 +392,7 @@ describe('TauriProvidersService', () => {
     })
 
     it('throws generic fallback for non-fetch errors', async () => {
-      vi.mocked(fetchTauri).mockRejectedValueOnce(new Error('something else'))
+      vi.mocked(providerFetch).mockRejectedValueOnce(new Error('something else'))
 
       const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
       await expect(svc.fetchModelsFromProvider(baseProvider))
@@ -404,7 +404,7 @@ describe('TauriProvidersService', () => {
     describe('when the request cannot be sent', () => {
       const reject = (url: string) =>
         vi
-          .mocked(fetchTauri)
+          .mocked(providerFetch)
           .mockRejectedValueOnce(`error sending request for url (${url})`)
       const lan = { ...baseProvider, base_url: 'http://10.1.0.211:11434/v1' }
 
@@ -441,7 +441,7 @@ describe('TauriProvidersService', () => {
       })
 
       it('keeps the text of a non-Error rejection in the fallback', async () => {
-        vi.mocked(fetchTauri).mockRejectedValueOnce('something odd')
+        vi.mocked(providerFetch).mockRejectedValueOnce('something odd')
         await expect(svc.fetchModelsFromProvider(baseProvider)).rejects.toThrow(
           'Unexpected error while fetching models from test-provider: something odd'
         )
@@ -450,14 +450,14 @@ describe('TauriProvidersService', () => {
 
     it('adds Origin header for localhost URLs', async () => {
       const localProvider = { ...baseProvider, base_url: 'http://localhost:1234' }
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(localProvider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         'http://localhost:1234/models',
         expect.objectContaining({
           headers: expect.objectContaining({ Origin: 'tauri://localhost' }),
@@ -467,14 +467,14 @@ describe('TauriProvidersService', () => {
 
     it('adds auth headers when api key is available', async () => {
       vi.mocked(providerRemoteApiKeyChain).mockReturnValue(['sk-test'])
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(baseProvider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
           headers: expect.objectContaining({
@@ -491,14 +491,14 @@ describe('TauriProvidersService', () => {
         provider: 'anthropic_proxy',
         base_url: 'https://anthropic.example.com/v1',
       }
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(provider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
           headers: expect.objectContaining({ 'anthropic-version': '2023-06-01' }),
@@ -513,14 +513,14 @@ describe('TauriProvidersService', () => {
         base_url: 'https://gateway.corp.com/v1',
         api_type: 'anthropic',
       }
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(provider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
           headers: expect.objectContaining({
@@ -532,14 +532,14 @@ describe('TauriProvidersService', () => {
     })
 
     it('does not add anthropic-version for non-anthropic providers', async () => {
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(baseProvider)
-      const headers = vi.mocked(fetchTauri).mock.calls[0][1]?.headers as Record<
+      const headers = vi.mocked(providerFetch).mock.calls[0][1]?.headers as Record<
         string,
         string
       >
@@ -555,14 +555,14 @@ describe('TauriProvidersService', () => {
         provider: 'anthropic_proxy',
         custom_header: [{ header: 'anthropic-version', value: '2099-01-01' }],
       }
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(provider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
           headers: expect.objectContaining({ 'anthropic-version': '2099-01-01' }),
@@ -572,7 +572,7 @@ describe('TauriProvidersService', () => {
 
     it('retries with next key on 401 and succeeds', async () => {
       vi.mocked(providerRemoteApiKeyChain).mockReturnValue(['bad-key', 'good-key'])
-      vi.mocked(fetchTauri)
+      vi.mocked(providerFetch)
         .mockResolvedValueOnce({ ok: false, status: 401, statusText: 'Unauth' } as any)
         .mockResolvedValueOnce({
           ok: true,
@@ -582,7 +582,7 @@ describe('TauriProvidersService', () => {
 
       const result = await svc.fetchModelsFromProvider(baseProvider)
       expect(result).toEqual(['x'])
-      expect(fetchTauri).toHaveBeenCalledTimes(2)
+      expect(providerFetch).toHaveBeenCalledTimes(2)
     })
 
     it('applies custom headers from provider', async () => {
@@ -590,14 +590,14 @@ describe('TauriProvidersService', () => {
         ...baseProvider,
         custom_header: [{ header: 'X-Custom', value: 'val' }],
       }
-      vi.mocked(fetchTauri).mockResolvedValueOnce({
+      vi.mocked(providerFetch).mockResolvedValueOnce({
         ok: true,
         status: 200,
         json: vi.fn().mockResolvedValue({ data: [] }),
       } as any)
 
       await svc.fetchModelsFromProvider(customProvider)
-      expect(fetchTauri).toHaveBeenCalledWith(
+      expect(providerFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
           headers: expect.objectContaining({ 'X-Custom': 'val' }),
